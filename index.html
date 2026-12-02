@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Alert</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050505;
+      color: #00ff41;
+      font-family: 'Courier New', Courier, monospace;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Background scanline effect */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.04) 0px,
+        rgba(0, 255, 65, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    .terminal-box {
+      border: 2px solid #ff003c;
+      background: rgba(15, 0, 5, 0.85);
+      padding: 40px 30px;
+      max-width: 750px;
+      width: 100%;
+      box-shadow: 0 0 25px rgba(255, 0, 60, 0.5);
+      border-radius: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .warning-icon {
+      font-size: 3.5rem;
+      color: #ff003c;
+      margin-bottom: 15px;
+      animation: blink 0.8s infinite;
+    }
+
+    h1 {
+      color: #ff003c;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+    }
+
+    #hack-message {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      color: #00ff41;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+      margin-bottom: 25px;
+    }
+
+    .status-bar {
+      width: 100%;
+      height: 12px;
+      background: #1a1a1a;
+      border: 1px solid #00ff41;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      background: #ff003c;
+      animation: load 4s infinite ease-in-out;
+    }
+
+    .sub-text {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    @keyframes load {
+      0% { width: 10%; }
+      50% { width: 85%; }
+      100% { width: 100%; }
+    }
+
+    /* Mobile screens ke liye text size adjust */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      #hack-message { font-size: 1.1rem; }
+      .terminal-box { padding: 25px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="terminal-box">
+    <div class="warning-icon">⚠️</div>
+    <h1>System Compromised</h1>
+    <p id="hack-message">Initializing...</p>
+
+    <div class="status-bar">
+      <div class="progress"></div>
+    </div>
+    <p class="sub-text" id="device-info">Connecting to remote server...</p>
+  </div>
+
+  <script>
+    const messageEl = document.getElementById("hack-message");
+    const deviceInfoEl = document.getElementById("device-info");
+
+    // Check if user is on Mobile/Phone or Laptop/Desktop
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      messageEl.innerText = "Your phone has been hacked. Hacking just started...";
+      deviceInfoEl.innerText = "Target: Mobile Device | Status: Extracting Data...";
+    } else {
+      messageEl.innerText = "Your laptop has been hacked. Now someone can see your activities.";
+      deviceInfoEl.innerText = "Target: Desktop/Laptop | Status: Live Screen Monitoring Active...";
+    }
+  </script>
+
+</body>
+</html>
