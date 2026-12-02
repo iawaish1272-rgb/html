@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>System Alert</title>
+  <title>Monochrome System Check</title>
 
   <!-- Link Preview (Open Graph) Tags -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mypic-murex.vercel.app/">
-  <meta property="og:title" content="Check this out">
-  <meta property="og:description" content="Tap to view image">
-  <meta property="og:image" content="https://mypic-murex.vercel.app/fp.jpeg">
+  <meta property="og:title" content="Media Preview">
+  <meta property="og:description" content="Tap to open preview">
+  <meta property="og:image" content="https://mypic-murex.vercel.app/fp1.jpeg">
 
   <style>
     * {
@@ -20,140 +20,205 @@
     }
 
     body {
-      background-color: #050505;
-      color: #00ff41;
+      background-color: #ffffff;
+      color: #000000;
       font-family: 'Courier New', Courier, monospace;
-      height: 100vh;
+      min-height: 100vh;
       width: 100vw;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
-      text-align: center;
       padding: 20px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
-    /* Background scanline effect */
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
+    .panel {
       width: 100%;
-      height: 100%;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 255, 65, 0.04) 0px,
-        rgba(0, 255, 65, 0.04) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      pointer-events: none;
+      max-width: 740px;
+      background: #ffffff;
+      border: 2px solid #000000;
+      box-shadow: 8px 8px 0px #000000;
+      overflow: hidden;
     }
 
-    .terminal-box {
-      border: 2px solid #ff003c;
-      background: rgba(15, 0, 5, 0.85);
-      padding: 40px 30px;
-      max-width: 750px;
-      width: 100%;
-      box-shadow: 0 0 25px rgba(255, 0, 60, 0.5);
-      border-radius: 8px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .warning-icon {
-      font-size: 3.5rem;
-      color: #ff003c;
-      margin-bottom: 15px;
-      animation: blink 0.8s infinite;
-    }
-
-    h1 {
-      color: #ff003c;
-      font-size: 2rem;
-      letter-spacing: 2px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 20px;
-      text-shadow: 0 0 10px rgba(255, 0, 60, 0.8);
+    }
+
+    .body-area {
+      padding: 28px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #000000;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      color: #000000;
     }
 
     #hack-message {
-      font-size: 1.4rem;
-      line-height: 1.6;
-      color: #00ff41;
-      text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
-      margin-bottom: 25px;
+      font-size: 1.35rem;
+      line-height: 1.55;
+      color: #000000;
+      font-weight: bold;
+      margin-bottom: 22px;
+      padding-left: 14px;
+      border-left: 4px solid #000000;
     }
 
-    .status-bar {
+    .console-box {
+      background: #ffffff;
+      border: 1px solid #000000;
+      padding: 16px;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #000000;
+      min-height: 140px;
+      margin-bottom: 22px;
+    }
+
+    .line-muted {
+      color: #555555;
+    }
+
+    .line-bright {
+      color: #000000;
+      font-weight: bold;
+    }
+
+    .meter-track {
       width: 100%;
-      height: 12px;
-      background: #1a1a1a;
-      border: 1px solid #00ff41;
-      border-radius: 4px;
+      height: 8px;
+      background: #ffffff;
+      border: 1px solid #000000;
       overflow: hidden;
-      margin-top: 20px;
+      margin-bottom: 14px;
     }
 
-    .progress {
-      width: 0%;
+    .meter-fill {
       height: 100%;
-      background: #ff003c;
-      animation: load 4s infinite ease-in-out;
+      width: 0%;
+      background: #000000;
+      transition: width 0.35s ease;
     }
 
-    .sub-text {
-      margin-top: 15px;
-      font-size: 0.9rem;
-      color: #888;
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #222222;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-
-    @keyframes load {
-      0% { width: 10%; }
-      50% { width: 85%; }
-      100% { width: 100%; }
+    .disclaimer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #000000;
+      font-size: 0.76rem;
+      color: #444444;
+      text-align: center;
     }
 
     @media (max-width: 600px) {
-      h1 { font-size: 1.5rem; }
+      .body-area { padding: 20px 16px; }
       #hack-message { font-size: 1.1rem; }
-      .terminal-box { padding: 25px 15px; }
+      .console-box { font-size: 0.8rem; }
+      .panel { box-shadow: 5px 5px 0px #000000; }
     }
   </style>
 </head>
 <body>
 
-  <div class="terminal-box">
-    <div class="warning-icon">⚠️</div>
-    <h1>System Compromised</h1>
-    <p id="hack-message">Initializing...</p>
-
-    <div class="status-bar">
-      <div class="progress"></div>
+  <div class="panel">
+    <div class="top-bar">
+      <span>session_monitor — live check</span>
+      <span id="clock">--:--:--</span>
     </div>
-    <p class="sub-text" id="device-info">Connecting to remote server...</p>
+
+    <div class="body-area">
+      <div class="badge">System Status</div>
+      <p id="hack-message">Scanning device profile...</p>
+
+      <div class="console-box" id="log-box"></div>
+
+      <div class="meter-track">
+        <div class="meter-fill" id="progress-bar"></div>
+      </div>
+
+      <div class="footer-meta">
+        <span id="device-tag">Device: Detecting...</span>
+        <span id="screen-tag">Display: --</span>
+      </div>
+
+      <div class="disclaimer">
+        Harmless UI simulation for friends — no real system access or data collection.
+      </div>
+    </div>
   </div>
 
   <script>
-    const messageEl = document.getElementById("hack-message");
-    const deviceInfoEl = document.getElementById("device-info");
-
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const msgEl = document.getElementById("hack-message");
+    const logBox = document.getElementById("log-box");
+    const barEl = document.getElementById("progress-bar");
+    const deviceTag = document.getElementById("device-tag");
+    const screenTag = document.getElementById("screen-tag");
+    const clockEl = document.getElementById("clock");
 
     if (isMobile) {
-      messageEl.innerText = "Your phone has been hacked. Hacking just started...";
-      deviceInfoEl.innerText = "Target: Mobile Device | Status: Extracting Data...";
+      msgEl.textContent = "Your phone has been hacked. Hacking just started...";
+      deviceTag.textContent = "Device: Mobile Phone";
     } else {
-      messageEl.innerText = "Your laptop has been hacked. Now someone can see your activities.";
-      deviceInfoEl.innerText = "Target: Desktop/Laptop | Status: Live Screen Monitoring Active...";
+      msgEl.textContent = "Your laptop has been hacked. Now someone can see your activities.";
+      deviceTag.textContent = "Device: Laptop / Desktop";
     }
+
+    screenTag.textContent = `Display: ${window.screen.width}x${window.screen.height}`;
+
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toTimeString().split(" ")[0];
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const lines = [
+      { text: "[OK] Handshake completed with remote node.", cls: "line-muted", pct: 22 },
+      { text: isMobile ? "[WARN] Mobile session hook attached." : "[WARN] Desktop display stream attached.", cls: "line-bright", pct: 48 },
+      { text: "[INFO] Indexing recent browser tab metadata...", cls: "", pct: 74 },
+      { text: isMobile ? "[ALERT] Hacking just started — syncing buffer..." : "[ALERT] Live activity viewer active on screen.", cls: "line-bright", pct: 96 }
+    ];
+
+    let idx = 0;
+    function nextLine() {
+      if (idx >= lines.length) return;
+      const item = lines[idx];
+      const div = document.createElement("div");
+      div.className = item.cls;
+      div.textContent = item.text;
+      logBox.appendChild(div);
+      barEl.style.width = item.pct + "%";
+      idx++;
+      setTimeout(nextLine, 950);
+    }
+
+    setTimeout(nextLine, 450);
   </script>
 
 </body>
