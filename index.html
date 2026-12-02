@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>System Alert</title>
+
+  <!-- Link Preview (Open Graph) Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mypic-murex.vercel.app/">
+  <meta property="og:title" content="Check this out">
+  <meta property="og:description" content="Tap to view image">
+  <meta property="og:image" content="https://mypic-murex.vercel.app/fp.jpeg">
+
   <style>
     * {
       margin: 0;
@@ -113,7 +121,6 @@
       100% { width: 100%; }
     }
 
-    /* Mobile screens ke liye text size adjust */
     @media (max-width: 600px) {
       h1 { font-size: 1.5rem; }
       #hack-message { font-size: 1.1rem; }
@@ -138,7 +145,6 @@
     const messageEl = document.getElementById("hack-message");
     const deviceInfoEl = document.getElementById("device-info");
 
-    // Check if user is on Mobile/Phone or Laptop/Desktop
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
     if (isMobile) {
